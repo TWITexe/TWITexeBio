@@ -1,0 +1,11 @@
+#terminal { display: none; position: absolute; left: 0; top: 0; transform-origin: 0% 0%; overflow: hidden; align-items: center; justify-content: center; background-color: #282435; background-image: url("Art/Phosphor.png"); -unity-background-scale-mode: stretch-to-fill; color: #f1eafb; }
+#text-area { width: 328px; max-width: 90%; }
+#prompt { font-size: 24px; -unity-font-style: bold; white-space: normal; color: #f0e5ff; }
+#entry { flex-direction: row; margin-top: 12px; }
+#code { flex-grow: 1; flex-basis: 0; min-width: 0; margin: 0; }
+#code .unity-text-field__input { background-color: #262133; border-width: 0; border-bottom-width: 2px; border-bottom-color: #c3a9dc; color: #f1eafb; font-size: 24px; letter-spacing: 3px; padding-left: 8px; }
+#code .unity-text-field__input:focus { border-bottom-color: white; }
+#submit { margin: 0 0 0 8px; padding: 0 12px; height: 48px; border-width: 1px; border-radius: 0; border-color: #b49acb; background-color: #393043; color: #f1eafb; font-size: 17px; }
+#submit:focus, #submit:hover { border-color: #f0e5ff; }
+#error { display: none; color: #ffd8ac; font-size: 15px; white-space: normal; margin-top: 9px; }
+

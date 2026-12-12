@@ -1,0 +1,13 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <Style src="CardEntry.uss" />
+  <ui:VisualElement name="terminal">
+    <ui:VisualElement name="text-area">
+      <ui:Label name="prompt" text="Введите секретный код" />
+      <ui:VisualElement name="entry">
+        <ui:TextField name="code" max-length="16" />
+        <ui:Button name="submit" text="Ввести" />
+      </ui:VisualElement>
+      <ui:Label name="error" text="Проверьте код на обороте визитки." />
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>
