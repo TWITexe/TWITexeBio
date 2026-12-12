@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#110d1c">
+  <title>TWIT.exe</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23110d1c'/%3E%3Cpath fill='%23d9b3ff' d='M2 3h12v3h-4v7H6V6H2z'/%3E%3C/svg%3E">
+  <style>
+    * { box-sizing:border-box }
+    html,body { margin:0; width:100%; height:100%; overflow:hidden; background:#110d1c; overscroll-behavior:none }
+    main { position:absolute; inset:0; height:100%; height:100dvh;
+      padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left) }
+    canvas { display:block; width:100%; height:100%; outline:0; touch-action:none; -webkit-tap-highlight-color:transparent }
+    #boot { position:fixed; inset:0; display:grid; place-content:center; text-align:center;
+      color:#e4caff; font:600 16px/1.5 monospace; background:radial-gradient(ellipse,#271b39,#110d1c 75%);
+      transition:opacity .32s; pointer-events:none; padding:16px }
+    #boot.done { opacity:0 }
+    #track { width:min(190px,62vw); height:7px; background:#443555; margin:14px auto 0;
+      mask:repeating-linear-gradient(90deg,black 0 8px,transparent 8px 10px) }
+    #bar { width:100%; height:100%; background:#d9b3ff; transform-origin:left; transform:scaleX(0); transition:transform .18s }
+  </style>
+</head>
+<body>
+  <main><canvas id="game" tabindex="0" aria-label="TWIT.exe"></canvas></main>
+  <div id="boot" role="status"><span>TWIT.exe</span><div id="track"><div id="bar"></div></div></div>
+  <noscript>Для запуска игры включите JavaScript.</noscript>
+  <script>
+    const canvas = document.querySelector('#game');
+    const boot = document.querySelector('#boot');
+    const bar = document.querySelector('#bar');
+    function fail(error) {
+      console.error(error);
+      boot.classList.remove('done');
+      boot.textContent = 'Не удалось запустить игру. Проверьте подключение и поддержку WebGL 2, затем обновите страницу.';
+    }
+    const loader = document.createElement('script');
+    loader.src = 'Build/Site.loader.js';
+    loader.onerror = fail;
+    loader.onload = async () => {
+      try {
+        const area = Math.max(1, canvas.clientWidth * canvas.clientHeight);
+        const ratio = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(4096000 / area));
+        await createUnityInstance(canvas, {
+          dataUrl: 'Build/Site.data.unityweb',
+          frameworkUrl: 'Build/Site.framework.js.unityweb',
+          codeUrl: 'Build/Site.wasm.unityweb',
+          streamingAssetsUrl: 'StreamingAssets',
+          companyName: 'DefaultCompany',
+          productName: 'TWITexeBio',
+          productVersion: '1.0',
+          matchWebGLToCanvasSize: true,
+          devicePixelRatio: ratio
+        }, value => { bar.style.transform = 'scaleX(' + value + ')'; });
+        canvas.focus({preventScroll:true});
+        boot.classList.add('done');
+        setTimeout(() => boot.remove(), 350);
+      } catch (error) { fail(error); }
+    };
+    document.head.appendChild(loader);
+  </script>
+</body>
+</html>
